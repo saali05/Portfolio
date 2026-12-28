@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f5f6fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eceff6;
+  --ink-primary: #0b1020;
+  --ink-secondary: #4a556e;
+  --ink-muted: #6c7791;
+  --border-subtle: rgba(11, 16, 32, 0.08);
+  --border-strong: rgba(11, 16, 32, 0.14);
+  --accent-cyan: #00b8d4;
+  --accent-cyan-text: #0e7490;
+  --accent-magenta: #db1f7c;
+  --accent-magenta-text: #be185d;
+  --accent-cyan-soft: rgba(0, 184, 212, 0.1);
+  --accent-magenta-soft: rgba(219, 31, 124, 0.09);
+  --hero-glow-cyan: rgba(0, 212, 232, 0.22);
+  --hero-glow-magenta: rgba(236, 46, 142, 0.16);
+}
+
+.dark {
+  --bg-canvas: #080b14;
+  --bg-surface: #0f1423;
+  --bg-elevated: #161c30;
+  --ink-primary: #f4f6fc;
+  --ink-secondary: #a1acc5;
+  --ink-muted: #707d9b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent-cyan: #22e5f5;
+  --accent-cyan-text: #22e5f5;
+  --accent-magenta: #f43f94;
+  --accent-magenta-text: #fb6aad;
+  --accent-cyan-soft: rgba(34, 229, 245, 0.12);
+  --accent-magenta-soft: rgba(244, 63, 148, 0.13);
+  --hero-glow-cyan: rgba(34, 229, 245, 0.2);
+  --hero-glow-magenta: rgba(244, 63, 148, 0.18);
+}
+
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgba(0, 184, 212, 0.25);
+    color: var(--ink-primary);
+  }
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 22px 50px -24px rgba(11, 16, 32, 0.18), 0 0 0 1px rgba(0, 184, 212, 0.12);
+}
+
+.dark .surface-card-hover:hover {
+  box-shadow: 0 26px 60px -24px rgba(0, 0, 0, 0.72), 0 0 36px -14px rgba(34, 229, 245, 0.18);
+}
+
+.glass-nav {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(11, 16, 32, 0.08);
+  box-shadow: 0 12px 36px -18px rgba(11, 16, 32, 0.16);
+}
+
+.dark .glass-nav {
+  background-color: rgba(15, 20, 35, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 46px -20px rgba(0, 0, 0, 0.75);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(115deg, var(--accent-cyan-text) 0%, #6366f1 52%, var(--accent-magenta-text) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-gradient-bar {
+  background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-magenta) 100%);
+}
+
+.accent-ring-pill {
+  background: linear-gradient(115deg, var(--accent-cyan) 0%, var(--accent-magenta) 100%);
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 16, 32, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 16, 32, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.dark .subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 119, 145, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 184, 212, 0.55);
+}
