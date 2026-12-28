@@ -89,17 +89,17 @@
 }
 
 .glass-nav {
-  background-color: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(11, 16, 32, 0.08);
-  box-shadow: 0 12px 36px -18px rgba(11, 16, 32, 0.16);
+  background-color: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(11, 16, 32, 0.1);
+  box-shadow: 0 12px 36px -18px rgba(11, 16, 32, 0.18);
 }
 
 .dark .glass-nav {
-  background-color: rgba(15, 20, 35, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 18px 46px -20px rgba(0, 0, 0, 0.75);
+  background-color: rgba(15, 20, 35, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 46px -20px rgba(0, 0, 0, 0.78);
 }
 
 .accent-gradient-text {

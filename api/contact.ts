@@ -58,7 +58,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY;
   const resendKey = process.env.RESEND_API_KEY;
 
-  // Option 1: Web3Forms (zero domain setup, works on Vercel immediately)
+  // Option 1: Web3Forms (note: free Web3Forms plans block server-side proxies; prefer VITE_WEB3FORMS_ACCESS_KEY client-side)
   if (web3FormsKey) {
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -77,8 +77,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }),
       });
 
-      const data = (await response.json()) as { success?: boolean; message?: string };
-      if (response.ok && data.success) {
+      const rawText = await response.text();
+      let data: { success?: boolean; message?: string } | null = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = null;
+      }
+
+      if (response.ok && data?.success) {
         return res.status(200).json({
           success: true,
           message: 'Your message has been sent. I will get back to you soon.',
@@ -86,7 +93,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       return res.status(502).json({
         success: false,
-        error: data.message || 'Email provider rejected the submission. Please try again.',
+        error:
+          data?.message ||
+          `Web3Forms blocked server-side delivery (HTTP ${response.status}). Rename your Vercel env variable to VITE_WEB3FORMS_ACCESS_KEY and redeploy so the form submits directly from the browser.`,
       });
     } catch {
       return res.status(502).json({

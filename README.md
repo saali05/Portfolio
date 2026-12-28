@@ -33,11 +33,11 @@ npx tsc -p tsconfig.api.json --noEmit
 1. Push this repository to GitHub and import it into [Vercel](https://vercel.com).
 2. Framework preset: **Vite** (`Build Command: npm run build`, `Output Directory: dist`).
 3. Add **one** of the following environment variables in **Vercel → Project Settings → Environment Variables** so `/api/contact` sends real emails to `salimalsafa8@gmail.com`:
-   - **Recommended (fastest):** Get a free access key at [web3forms.com](https://web3forms.com) registered to `salimalsafa8@gmail.com` and set:
+   - **Recommended (fastest — Web3Forms free tier):** Get a free access key at [web3forms.com](https://web3forms.com) registered to `salimalsafa8@gmail.com` and set (with the `VITE_` prefix, because Web3Forms blocks server-side proxy calls on free plans):
      ```env
-     WEB3FORMS_ACCESS_KEY=your-key-here
+     VITE_WEB3FORMS_ACCESS_KEY=your-key-here
      ```
-   - **Alternative (Resend):** Set:
+   - **Alternative (Resend server-side via `/api/contact`):** Set:
      ```env
      RESEND_API_KEY=re_xxxxxxxxx
      CONTACT_TO_EMAIL=salimalsafa8@gmail.com

@@ -69,7 +69,46 @@ export function ContactForm() {
     };
 
     try {
-      // 1. Primary path: Vercel Serverless Function (/api/contact)
+      // 1. Direct browser submission for Web3Forms (Web3Forms blocks server-side proxies on free plans)
+      const clientKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim();
+      if (clientKey) {
+        const w3 = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: clientKey,
+            subject: `[Portfolio] ${payload.subject}`,
+            from_name: payload.name,
+            replyto: payload.email,
+            email: payload.email,
+            message: payload.message,
+            botcheck: payload.website,
+          }),
+        });
+        const w3Text = await w3.text();
+        let w3Data: { success?: boolean; message?: string } | null = null;
+        try {
+          w3Data = JSON.parse(w3Text);
+        } catch {
+          w3Data = null;
+        }
+        if (w3.ok && w3Data?.success) {
+          setStatus('success');
+          setFeedback(
+            'Message sent successfully! I will get back to you as soon as possible.'
+          );
+          setValues(INITIAL);
+          return;
+        }
+        setStatus('error');
+        setFeedback(
+          w3Data?.message ||
+            `Form service returned an error (HTTP ${w3.status}). Please email me directly or message on WhatsApp below.`
+        );
+        return;
+      }
+
+      // 2. Server-side path: Vercel Serverless Function (/api/contact — ideal for Resend API)
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -90,33 +129,8 @@ export function ContactForm() {
         }
       }
 
-      // 2. Optional client-side Web3Forms fallback if configured via env var
-      const clientKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
-      if (clientKey && clientKey.trim().length > 0) {
-        const w3 = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: clientKey,
-            subject: `[Portfolio] ${payload.subject}`,
-            from_name: payload.name,
-            email: payload.email,
-            message: payload.message,
-            botcheck: payload.website,
-          }),
-        });
-        const w3Data = await w3.json();
-        if (w3.ok && w3Data.success) {
-          setStatus('success');
-          setFeedback('Message sent successfully. I will respond shortly.');
-          setValues(INITIAL);
-          return;
-        }
-      }
-
-      // Honest error reporting if backend env vars aren't configured yet
       let errorDetail =
-        'The contact endpoint is not configured in this environment yet. You can reach me directly via Email or WhatsApp below.';
+        'The contact endpoint is not configured yet. Please reach me directly via Email or WhatsApp below.';
       if (contentType.includes('application/json')) {
         const data = await res.json().catch(() => null);
         if (data?.error) errorDetail = data.error;
