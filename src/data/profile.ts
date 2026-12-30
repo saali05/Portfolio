@@ -2,7 +2,7 @@ export const PROFILE = {
   name: 'MUHAMMAD SALIM M K',
   displayName: 'Muhammad Salim M K',
   shortBrand: 'SALIM.MK',
-  primaryTitle: 'Junior Python Backend Developer | Dubai, UAE',
+  primaryTitle: 'Junior Python Backend Developer',
   targetRoles: [
     'Junior Python Backend Developer',
     'Python Developer',
@@ -12,7 +12,7 @@ export const PROFILE = {
   tagline:
     'Junior Python backend developer and BCA graduate with a UAE-attested degree, building structured backend systems with Django, FastAPI, REST APIs, PostgreSQL, and grounded AI/RAG pipelines.',
   heroIntro:
-    "Hi, I'm Muhammad Salim M K — a junior Python backend developer and BCA graduate with a UAE-attested degree, based in Dubai, UAE. I build structured backend applications, REST APIs, database-driven systems, and grounded AI/RAG integrations with Python, Django, Django REST Framework, and FastAPI.",
+    "Hi, I'm Muhammad Salim M K — a junior Python backend developer and BCA graduate with a UAE-attested degree. I build structured backend applications, REST APIs, database-driven systems, and grounded AI/RAG integrations with Python, Django, Django REST Framework, and FastAPI.",
   summaryCombined:
     'Junior Python backend developer and BCA graduate with a UAE-attested degree, building structured backend systems with Django, FastAPI, REST APIs, PostgreSQL, and grounded AI/RAG pipelines. Through guided internships and solo project builds, I have combined core backend engineering with practical AI workflows including Hybrid RAG, semantic embeddings, vector search, reranking, speech-to-text transcription, and custom spaCy NER.',
   aboutStory: [
@@ -73,6 +73,5 @@ export const PROFILE = {
     { name: 'English', level: 'Professional Working' },
     { name: 'Hindi', level: 'Limited Working' },
   ],
-  availabilityNote:
-    'Open to junior Python backend / software roles in the UAE — available to join immediately',
+  availabilityNote: 'Open to junior Python backend / software roles',
 };

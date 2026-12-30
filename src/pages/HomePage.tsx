@@ -70,10 +70,6 @@ export function HomePage() {
             >
               <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-cyan)] shadow-[0_0_10px_var(--accent-cyan)]" />
               <span className="text-[var(--ink-primary)]">{PROFILE.primaryTitle}</span>
-              <span className="hidden text-[var(--ink-muted)] sm:inline">·</span>
-              <span className="hidden font-mono text-[11px] text-[var(--accent-magenta-text)] sm:inline">
-                Immediate Joiner
-              </span>
             </motion.div>
 
             <motion.h1
@@ -312,7 +308,7 @@ export function HomePage() {
               <div className="lg:col-span-8">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-wider text-cyan-200">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Dubai, UAE · Immediate Joiner
+                  Open to Junior Backend Roles
                 </span>
                 <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                   Looking for a{' '}

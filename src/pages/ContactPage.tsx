@@ -7,7 +7,7 @@ import {
   Mail,
   MessageCircle,
   Phone,
-  MapPin,
+  Globe,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { ContactForm } from '../components/ContactForm';
@@ -154,8 +154,8 @@ export function ContactPage() {
                 </span>
               </a>
               <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-4 py-3 text-xs text-[var(--ink-secondary)]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan-text)]" />
-                <span>Dubai, UAE — {PROFILE.availabilityNote}</span>
+                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan-text)]" />
+                <span>{PROFILE.availabilityNote}</span>
               </div>
             </div>
           </Reveal>
