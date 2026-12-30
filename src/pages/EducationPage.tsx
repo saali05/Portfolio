@@ -14,8 +14,8 @@ export function EducationPage() {
   return (
     <>
       <PageMeta
-        title={`Education — ${PROFILE.name}`}
-        description="Academic credentials — Master of Computer Applications (MCA) from University of Calicut and Bachelor of Computer Applications (BCA) from Yenepoya University, plus internship certificates."
+        title={`Education — ${PROFILE.name} | ${PROFILE.primaryTitle}`}
+        description="Highest completed qualification: Bachelor of Computer Applications (BCA) — Big Data Analytics and Cloud Computing, Yenepoya (Deemed to be University), 2020–2023 — UAE MoFA attested degree."
       />
 
       <div className="mx-auto max-w-6xl px-6 pt-32 pb-8 lg:px-8">
@@ -27,8 +27,9 @@ export function EducationPage() {
             Education & <span className="accent-gradient-text">Certificates</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-            Formal computer applications degrees paired with practical internship completion
-            credentials in Python backend engineering, applied AI, and AWS fundamentals.
+            Highest completed qualification: BCA (Big Data Analytics and Cloud Computing) from
+            Yenepoya (Deemed to be University) — UAE MoFA attested degree — paired with practical
+            internship completion credentials.
           </p>
         </Reveal>
 

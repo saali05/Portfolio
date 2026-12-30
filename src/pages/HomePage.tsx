@@ -68,11 +68,11 @@ export function HomePage() {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/85 px-4 py-1.5 text-xs font-semibold backdrop-blur-md"
             >
-              <span className="h-2 w-2 rounded-full bg-[var(--accent-cyan)] shadow-[0_0_10px_var(--accent-cyan)]" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-cyan)] shadow-[0_0_10px_var(--accent-cyan)]" />
               <span className="text-[var(--ink-primary)]">{PROFILE.primaryTitle}</span>
-              <span className="text-[var(--ink-muted)]">·</span>
-              <span className="font-mono text-[11px] text-[var(--accent-magenta-text)]">
-                Open Worldwide
+              <span className="hidden text-[var(--ink-muted)] sm:inline">·</span>
+              <span className="hidden font-mono text-[11px] text-[var(--accent-magenta-text)] sm:inline">
+                Immediate Joiner
               </span>
             </motion.div>
 
@@ -99,12 +99,21 @@ export function HomePage() {
               {PROFILE.heroIntro}
             </motion.p>
 
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 max-w-xl text-xs font-semibold text-[var(--accent-magenta-text)] sm:text-sm"
+            >
+              {PROFILE.availabilityNote}
+            </motion.p>
+
             {/* Target Role Chips */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 flex flex-wrap gap-2"
+              className="mt-4 flex flex-wrap gap-2"
             >
               {PROFILE.targetRoles.map((role) => (
                 <span
@@ -303,18 +312,18 @@ export function HomePage() {
               <div className="lg:col-span-8">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-wider text-cyan-200">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Available for Backend Engineering Opportunities
+                  Dubai, UAE · Immediate Joiner
                 </span>
                 <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                  Looking for a dedicated{' '}
+                  Looking for a{' '}
                   <span className="bg-gradient-to-r from-[#22e5f5] to-[#f43f94] bg-clip-text text-transparent">
-                    Python Backend Developer
+                    Junior Python Backend Developer
                   </span>
                   ?
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-                  Review my interactive resume, explore repository architectures, or reach out
-                  directly via email or WhatsApp to discuss junior backend roles worldwide.
+                  {PROFILE.availabilityNote}. Review my Resume, explore repository architectures,
+                  or reach out directly via email, phone, or WhatsApp.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">

@@ -13,32 +13,22 @@ export interface EducationItem {
 
 export const EDUCATION: EducationItem[] = [
   {
-    id: 'mca',
-    degree: 'Master of Computer Applications (MCA)',
-    shortDegree: 'MCA',
-    institution: 'University of Calicut',
-    specialization: 'Mathematics & Computer Science',
-    period: 'August 2024 – March 2026',
-    status: 'Completed',
-    highlights: [
-      'Completed final academic project (MedAI) — an AI-assisted medical transcription and clinical documentation platform built with Django and Groq APIs under Self Stack mentorship.',
-      'Strengthened core foundations in software engineering, database systems, web development, and applied AI workflows.',
-    ],
-  },
-  {
     id: 'bca',
     degree: 'Bachelor of Computer Applications (BCA)',
-    shortDegree: 'BCA',
-    institution: 'Yenepoya University',
-    specialization: 'Big Data Analytics & Cloud Computing',
-    period: 'September 2020 – July 2023',
+    shortDegree: 'Highest Completed Qualification · UAE MoFA attested degree',
+    institution: 'Yenepoya (Deemed to be University)',
+    specialization: 'Big Data Analytics and Cloud Computing',
+    period: '2020–2023',
     status: 'Completed',
     highlights: [
+      'UAE MoFA attested degree.',
       'Built undergraduate foundation in programming (Python, Java, C, C++, SQL), relational databases, web fundamentals, and cloud computing.',
       'Specialized coursework in Big Data Analytics and Cloud Computing.',
     ],
   },
 ];
+
+export const EDUCATION_HISTORY_NOTE = 'MCA, University of Calicut (2024–2026)';
 
 export const CERTIFICATIONS: CertificateInfo[] = [
   {

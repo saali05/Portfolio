@@ -20,7 +20,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent-cyan-text)]">
-              Python Backend Developer
+              {PROFILE.primaryTitle}
             </p>
             <h2 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
               {PROFILE.name}
@@ -61,6 +61,13 @@ export function Footer() {
                 className="group inline-flex items-center gap-1.5 font-medium text-[var(--ink-primary)] hover:text-[var(--accent-cyan-text)] transition-colors break-all"
               >
                 <span>{PROFILE.email}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <a
+                href={PROFILE.phoneHref}
+                className="group inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-cyan-text)] transition-colors"
+              >
+                <span>Phone: {PROFILE.whatsappDisplay}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <a

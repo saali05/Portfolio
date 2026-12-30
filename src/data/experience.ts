@@ -90,11 +90,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     shortOrg: 'Self Stack',
     duration: '4 months',
     period: 'February 2026 – May 2026',
-    type: 'Internship · MCA Final Project',
+    type: 'Internship · Final Academic Project',
     summary:
-      'Completed a Python with AI Development internship while building MedAI — my MCA final academic project — with mentorship and technical guidance from the Self Stack team.',
+      'Completed a Python with AI Development internship while building MedAI — my final academic project — with mentorship and technical guidance from the Self Stack team.',
     responsibilities: [
-      'Developed MedAI, a Django-based medical transcription and clinical documentation platform, as my MCA final project under mentorship.',
+      'Developed MedAI, a Django-based medical transcription and clinical documentation platform, as my final academic project under mentorship.',
       'Built Django models, views, ORM queries, and structured clinical record workflows.',
       'Implemented user authentication, doctor profiles, patient search/history, and CRUD operations.',
       'Integrated audio-to-text transcription and clinical structuring workflows alongside PDF report export.',
@@ -118,7 +118,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Authentication and form-based CRUD flows',
     ],
     honestyNote:
-      'Completed as a mentored internship program centered on my MCA final academic project.',
+      'Completed as a mentored internship program centered on my final academic project.',
     certificate: {
       id: 'selfstack-cert',
       title: 'Certificate of Internship — Python with AI Development',

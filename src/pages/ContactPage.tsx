@@ -2,13 +2,12 @@ import { useState } from 'react';
 import {
   Check,
   Copy,
-  Eye,
   Github,
   Linkedin,
   Mail,
   MessageCircle,
-  Globe,
-  ShieldCheck,
+  Phone,
+  MapPin,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { ContactForm } from '../components/ContactForm';
@@ -16,7 +15,6 @@ import { Reveal } from '../components/Reveal';
 import { PageMeta } from '../components/PageMeta';
 
 export function ContactPage() {
-  const [revealPhone, setRevealPhone] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const copyEmail = async () => {
@@ -32,8 +30,8 @@ export function ContactPage() {
   return (
     <>
       <PageMeta
-        title={`Contact — ${PROFILE.name}`}
-        description={`Contact ${PROFILE.displayName} for Python Backend Developer, Django Developer, and Backend Software Developer opportunities worldwide.`}
+        title={`Contact — ${PROFILE.name} | ${PROFILE.primaryTitle}`}
+        description={`Contact ${PROFILE.displayName} — ${PROFILE.primaryTitle}. ${PROFILE.availabilityNote}.`}
       />
 
       <div className="mx-auto max-w-7xl px-6 pt-32 pb-8 lg:px-8">
@@ -46,8 +44,7 @@ export function ContactPage() {
             <span className="accent-gradient-text">reliable together</span>.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-            Open to Python Backend Developer, Python Developer, Django Developer, and Backend
-            Software Developer roles worldwide. Reach out via the form below, email, or WhatsApp.
+            {PROFILE.availabilityNote}. Reach out via the form below, email, phone, or WhatsApp.
           </p>
         </Reveal>
 
@@ -89,35 +86,28 @@ export function ContactPage() {
               </a>
             </div>
 
-            {/* WhatsApp (spam-safe click-to-reveal + direct WhatsApp button) */}
+            {/* Phone & WhatsApp (directly visible and clickable for recruiters) */}
             <div className="surface-card surface-card-hover rounded-3xl p-6">
-              <div className="flex items-start justify-between gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-magenta-soft)] text-[var(--accent-magenta-text)]">
-                  <MessageCircle className="h-5 w-5" />
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[10px] text-[var(--ink-muted)]">
-                  <ShieldCheck className="h-3 w-3 text-[var(--accent-cyan-text)]" />
-                  Spam-protected
-                </span>
-              </div>
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-magenta-soft)] text-[var(--accent-magenta-text)]">
+                <Phone className="h-5 w-5" />
+              </span>
               <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
-                WhatsApp
+                Phone / WhatsApp
               </p>
-              {revealPhone ? (
-                <p className="mt-1 font-display text-lg font-bold text-[var(--ink-primary)]">
-                  {PROFILE.whatsappDisplay}
-                </p>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setRevealPhone(true)}
-                  className="mt-1.5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-magenta-text)] hover:underline cursor-pointer"
+              <a
+                href={PROFILE.phoneHref}
+                className="mt-1 block font-display text-lg font-bold text-[var(--ink-primary)] hover:text-[var(--accent-cyan-text)] transition-colors"
+              >
+                {PROFILE.whatsappDisplay}
+              </a>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <a
+                  href={PROFILE.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan-text)]"
                 >
-                  <Eye className="h-4 w-4" />
-                  <span>Click to reveal WhatsApp number</span>
-                </button>
-              )}
-              <div className="mt-4">
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>Call Now</span>
+                </a>
                 <a
                   href={PROFILE.whatsappUrl}
                   target="_blank"
@@ -163,9 +153,9 @@ export function ContactPage() {
                   @{PROFILE.githubHandle}
                 </span>
               </a>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-4 py-3 text-xs text-[var(--ink-secondary)]">
-                <Globe className="h-4 w-4 shrink-0 text-[var(--accent-cyan-text)]" />
-                <span>{PROFILE.availabilityNote}</span>
+              <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-4 py-3 text-xs text-[var(--ink-secondary)]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-cyan-text)]" />
+                <span>Dubai, UAE — {PROFILE.availabilityNote}</span>
               </div>
             </div>
           </Reveal>

@@ -9,10 +9,11 @@ import {
   Linkedin,
   Mail,
   MessageCircle,
+  Phone,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { EXPERIENCES, CertificateInfo } from '../data/experience';
-import { EDUCATION, CERTIFICATIONS } from '../data/education';
+import { EDUCATION, EDUCATION_HISTORY_NOTE, CERTIFICATIONS } from '../data/education';
 import { PROJECTS } from '../data/projects';
 import { SKILL_CATEGORIES } from '../data/skills';
 import { CertificateModal } from '../components/CertificateModal';
@@ -25,8 +26,8 @@ export function ResumePage() {
   return (
     <>
       <PageMeta
-        title={`Resume — ${PROFILE.name}`}
-        description={`Interactive resume and downloadable PDF CV of ${PROFILE.displayName}, Python Backend Developer.`}
+        title={`Resume — ${PROFILE.name} | ${PROFILE.primaryTitle}`}
+        description={`Interactive Resume and downloadable PDF of ${PROFILE.displayName} — ${PROFILE.primaryTitle}. ${PROFILE.availabilityNote}.`}
       />
 
       <div className="mx-auto max-w-5xl px-6 pt-32 pb-12 lg:px-8">
@@ -72,7 +73,10 @@ export function ResumePage() {
                 {PROFILE.name}
               </h2>
               <p className="mt-2 text-sm font-semibold accent-gradient-text sm:text-base">
-                {PROFILE.targetRoles.join(' · ')}
+                {PROFILE.primaryTitle}
+              </p>
+              <p className="mt-1 text-xs text-[var(--ink-secondary)]">
+                {PROFILE.availabilityNote}
               </p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--ink-secondary)]">
                 <a
@@ -83,13 +87,20 @@ export function ResumePage() {
                   {PROFILE.email}
                 </a>
                 <a
+                  href={PROFILE.phoneHref}
+                  className="inline-flex items-center gap-1.5 hover:text-[var(--ink-primary)]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[var(--accent-cyan-text)]" />
+                  {PROFILE.whatsappDisplay}
+                </a>
+                <a
                   href={PROFILE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-[var(--ink-primary)]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[var(--accent-magenta-text)]" />
-                  WhatsApp: {PROFILE.whatsappDisplay}
+                  WhatsApp
                 </a>
                 <a
                   href={PROFILE.linkedinUrl}
@@ -226,9 +237,11 @@ export function ResumePage() {
                     className="flex flex-wrap items-baseline justify-between gap-2"
                   >
                     <div>
-                      <h4 className="font-display text-base font-bold">{edu.degree}</h4>
+                      <h4 className="font-display text-base font-bold">
+                        {edu.degree} — {edu.specialization}
+                      </h4>
                       <p className="text-sm text-[var(--ink-secondary)]">
-                        {edu.institution} · {edu.specialization}
+                        {edu.institution} · UAE MoFA attested degree (Highest completed qualification)
                       </p>
                     </div>
                     <span className="font-mono text-[11px] text-[var(--ink-muted)]">
@@ -236,6 +249,9 @@ export function ResumePage() {
                     </span>
                   </div>
                 ))}
+                <p className="pt-2 text-sm text-[var(--ink-secondary)]">
+                  {EDUCATION_HISTORY_NOTE}
+                </p>
               </div>
             </section>
 

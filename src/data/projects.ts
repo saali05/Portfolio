@@ -235,7 +235,7 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     repoUrl: 'https://github.com/saali05/MedAI',
     summary:
-      'My MCA final academic project completed with mentorship at Self Stack. A Django web application that accepts consultation audio uploads, transcribes speech with Whisper large-v3, structures clinical fields via Llama 3.3 70B on Groq, and exports formatted PDF reports with QR codes.',
+      'My final academic project completed with mentorship at Self Stack. A Django web application that accepts consultation audio uploads, transcribes speech with Whisper large-v3, structures clinical fields via Llama 3.3 70B on Groq, and exports formatted PDF reports with QR codes.',
     problem:
       'Manual clinical documentation after patient consultations slows down workflows and increases clerical overhead. MedAI demonstrates an end-to-end backend pipeline from raw audio upload to searchable, editable clinical notes.',
     architectureOverview:
@@ -276,15 +276,15 @@ export const PROJECTS: ProjectItem[] = [
       'Django Jazzmin',
     ],
     contributionNote:
-      'MCA final project built solo during my Self Stack Python with AI Development internship under mentorship and guidance, using AI-assisted development tooling. Academic demonstration only — not for real patient data.',
-    contextBadge: 'MCA Final Project · Self Stack',
+      'Final academic project built solo during my Self Stack Python with AI Development internship under mentorship and guidance, using AI-assisted development tooling. Academic demonstration only — not for real patient data.',
+    contextBadge: 'Final Academic Project · Self Stack',
     statusNote: 'Academic project / GitHub only (not deployed live)',
     visualType: 'medai-pipeline',
     screenshots: [],
     relatedSlug: 'hospital-ai-platform',
     relatedLabel: 'See integrated Hospital AI Platform',
     highlights: [
-      { label: 'Role', value: 'MCA Final Project' },
+      { label: 'Role', value: 'Final Academic Project' },
       { label: 'AI Pipeline', value: 'Whisper + Llama' },
       { label: 'Database', value: 'SQLite (ORM)' },
       { label: 'Export', value: 'ReportLab PDF + QR' },

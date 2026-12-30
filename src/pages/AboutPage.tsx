@@ -11,8 +11,8 @@ export function AboutPage() {
   return (
     <>
       <PageMeta
-        title={`About — ${PROFILE.name}`}
-        description={`Learn about ${PROFILE.displayName}, Python Backend Developer focused on Django, FastAPI, REST APIs, database design, and grounded AI systems.`}
+        title={`About — ${PROFILE.name} | ${PROFILE.primaryTitle}`}
+        description={`Learn about ${PROFILE.displayName} — ${PROFILE.primaryTitle}. ${PROFILE.availabilityNote}.`}
       />
 
       <div className="mx-auto max-w-7xl px-6 pt-32 pb-8 lg:px-8">
