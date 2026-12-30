@@ -28,8 +28,8 @@ export function EducationPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             Highest completed qualification: BCA (Big Data Analytics and Cloud Computing) from
-            Yenepoya (Deemed to be University) — UAE MoFA attested degree — paired with practical
-            internship completion credentials.
+            Yenepoya (Deemed to be University) — UAE MoFA attested degree — along with MCA
+            Candidate coursework and internship completion credentials.
           </p>
         </Reveal>
 

@@ -26,9 +26,21 @@ export const EDUCATION: EducationItem[] = [
       'Specialized coursework in Big Data Analytics and Cloud Computing.',
     ],
   },
+  {
+    id: 'mca',
+    degree: 'Master of Computer Applications (MCA)',
+    shortDegree: 'MCA Candidate',
+    institution: 'University of Calicut',
+    specialization: 'Mathematics & Computer Science',
+    period: '2024–2026',
+    status: 'Candidate',
+    highlights: [
+      'Postgraduate coursework focused on software engineering, database systems, web development, and applied AI workflows.',
+      'Built MedAI — a Django-based medical transcription and clinical documentation platform — as the final academic project under Self Stack mentorship.',
+      'Combined academic study with mentor-guided Python backend and AWS fundamentals internships.',
+    ],
+  },
 ];
-
-export const EDUCATION_HISTORY_NOTE = 'MCA, University of Calicut (2024–2026)';
 
 export const CERTIFICATIONS: CertificateInfo[] = [
   {

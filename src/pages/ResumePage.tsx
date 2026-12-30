@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { EXPERIENCES, CertificateInfo } from '../data/experience';
-import { EDUCATION, EDUCATION_HISTORY_NOTE, CERTIFICATIONS } from '../data/education';
+import { EDUCATION, CERTIFICATIONS } from '../data/education';
 import { PROJECTS } from '../data/projects';
 import { SKILL_CATEGORIES } from '../data/skills';
 import { CertificateModal } from '../components/CertificateModal';
@@ -241,7 +241,10 @@ export function ResumePage() {
                         {edu.degree} — {edu.specialization}
                       </h4>
                       <p className="text-sm text-[var(--ink-secondary)]">
-                        {edu.institution} · UAE MoFA attested degree (Highest completed qualification)
+                        {edu.institution} ·{' '}
+                        {edu.status === 'Completed'
+                          ? 'UAE MoFA attested degree (Highest completed qualification)'
+                          : 'MCA Candidate'}
                       </p>
                     </div>
                     <span className="font-mono text-[11px] text-[var(--ink-muted)]">
@@ -249,9 +252,6 @@ export function ResumePage() {
                     </span>
                   </div>
                 ))}
-                <p className="pt-2 text-sm text-[var(--ink-secondary)]">
-                  {EDUCATION_HISTORY_NOTE}
-                </p>
               </div>
             </section>
 
