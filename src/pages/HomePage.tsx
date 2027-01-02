@@ -192,6 +192,27 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* INTRODUCTION */}
+      <section className="mx-auto max-w-7xl px-6 pt-20 lg:px-8">
+        <Reveal>
+          <div className="surface-card rounded-3xl p-6 sm:p-10">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent-cyan-text)]">
+              Introduction
+            </p>
+            <div className="mt-5 grid gap-5 lg:grid-cols-3">
+              {PROFILE.aboutStory.map((para) => (
+                <p
+                  key={para}
+                  className="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]"
+                >
+                  {para}
+                </p>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* FEATURED PROJECTS */}
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-24">
         <Reveal>

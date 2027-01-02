@@ -128,9 +128,12 @@ export function ResumePage() {
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-cyan-text)]">
                 Professional Summary
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {PROFILE.summaryCombined}
-              </p>
+              <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p>{PROFILE.summaryCombined}</p>
+                {PROFILE.aboutStory.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
             </section>
 
             {/* Technical Skills */}
@@ -243,7 +246,7 @@ export function ResumePage() {
                       <p className="text-sm text-[var(--ink-secondary)]">
                         {edu.institution} ·{' '}
                         {edu.status === 'Completed'
-                          ? 'UAE MoFA attested degree (Highest completed qualification)'
+                          ? 'Highest completed qualification'
                           : 'MCA Candidate'}
                       </p>
                     </div>

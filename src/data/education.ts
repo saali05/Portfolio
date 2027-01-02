@@ -15,13 +15,12 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'bca',
     degree: 'Bachelor of Computer Applications (BCA)',
-    shortDegree: 'Highest Completed Qualification · UAE MoFA attested degree',
+    shortDegree: 'Highest Completed Qualification',
     institution: 'Yenepoya (Deemed to be University)',
     specialization: 'Big Data Analytics and Cloud Computing',
     period: '2020–2023',
     status: 'Completed',
     highlights: [
-      'UAE MoFA attested degree.',
       'Built undergraduate foundation in programming (Python, Java, C, C++, SQL), relational databases, web fundamentals, and cloud computing.',
       'Specialized coursework in Big Data Analytics and Cloud Computing.',
     ],

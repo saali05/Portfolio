@@ -15,7 +15,7 @@ export function EducationPage() {
     <>
       <PageMeta
         title={`Education — ${PROFILE.name} | ${PROFILE.primaryTitle}`}
-        description="Highest completed qualification: Bachelor of Computer Applications (BCA) — Big Data Analytics and Cloud Computing, Yenepoya (Deemed to be University), 2020–2023 — UAE MoFA attested degree."
+        description="Highest completed qualification: Bachelor of Computer Applications (BCA) — Big Data Analytics and Cloud Computing, Yenepoya (Deemed to be University), 2020–2023. MCA Candidate, University of Calicut (2024–2026)."
       />
 
       <div className="mx-auto max-w-6xl px-6 pt-32 pb-8 lg:px-8">
@@ -28,8 +28,8 @@ export function EducationPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             Highest completed qualification: BCA (Big Data Analytics and Cloud Computing) from
-            Yenepoya (Deemed to be University) — UAE MoFA attested degree — along with MCA
-            Candidate coursework and internship completion credentials.
+            Yenepoya (Deemed to be University) — along with MCA Candidate coursework and
+            internship completion credentials.
           </p>
         </Reveal>
 

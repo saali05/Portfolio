@@ -10,15 +10,15 @@ export const PROFILE = {
     'Backend Software Developer',
   ],
   tagline:
-    'Junior Python backend developer and BCA graduate with a UAE-attested degree, building structured backend systems with Django, FastAPI, REST APIs, PostgreSQL, and grounded AI/RAG pipelines.',
+    'Python Backend Developer and MCA candidate specializing in Python, Django, FastAPI, REST APIs, SQL databases, and AI-powered applications.',
   heroIntro:
-    "Hi, I'm Muhammad Salim M K — a junior Python backend developer and BCA graduate with a UAE-attested degree. I build structured backend applications, REST APIs, database-driven systems, and grounded AI/RAG integrations with Python, Django, Django REST Framework, and FastAPI.",
+    "I'm Muhammad Salim M K, a Python Backend Developer and MCA candidate with hands-on internship experience in backend development and AI-powered applications.",
   summaryCombined:
-    'Junior Python backend developer and BCA graduate with a UAE-attested degree, building structured backend systems with Django, FastAPI, REST APIs, PostgreSQL, and grounded AI/RAG pipelines. Through guided internships and solo project builds, I have combined core backend engineering with practical AI workflows including Hybrid RAG, semantic embeddings, vector search, reranking, speech-to-text transcription, and custom spaCy NER.',
+    "I'm Muhammad Salim M K, a Python Backend Developer and MCA candidate with hands-on internship experience in backend development and AI-powered applications.",
   aboutStory: [
-    'I enjoy solving practical software problems behind the scenes — turning messy real-world workflows into structured data models, predictable REST APIs, and role-based backend services.',
-    'My core foundation is Python backend engineering with Django, Django REST Framework, FastAPI, and relational/NoSQL databases (PostgreSQL, MongoDB, SQLite, and MySQL). Alongside standard CRUD and authentication architecture, I explore grounded AI systems — connecting LLM APIs, retrieval pipelines, and custom NLP models directly into backend applications.',
-    'I value honesty about where I am in my engineering journey: every project in this portfolio was built solo with AI-assisted development tooling, and my internship work was completed under senior mentor guidance. I am continuously sharpening fundamentals in API reliability, query design, testing, and cloud/container workflows.',
+    'I specialize in building backend solutions using Python, Django, FastAPI, REST APIs and SQL databases. My development experience includes designing API endpoints, implementing authentication and authorization, managing database operations, and developing scalable application workflows.',
+    "I've worked on projects including an AI-powered Hospital Management Platform, WAC AI Assistant with Hybrid RAG, and MedAI – an AI-powered Medical Transcription and Clinical Documentation System. These projects have helped me explore backend architecture, database management, API development and the integration of AI technologies into practical applications.",
+    "I'm passionate about solving real-world problems through software development, continuously improving my technical skills, and building reliable applications. I'm currently looking for opportunities where I can contribute as a Junior Python Backend Developer, gain practical industry experience, and grow as a software engineer.",
   ],
   careerGoals: [
     'Join an engineering team as a Python Backend Developer, Django Developer, or Backend Software Developer.',

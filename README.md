@@ -9,7 +9,7 @@ Multi-page personal portfolio built with **React 19**, **TypeScript**, **Tailwin
 - `/projects` — Interactive 6-project gallery with category filters
 - `/projects/:slug` — Detailed case study pages with architecture flows, DB/API/auth details, screenshots, and honest attribution
 - `/experience` — Mentored internship timeline with certificate previews & PDF downloads
-- `/education` — BCA (highest completed qualification, UAE MoFA attested), MCA Candidate details, and internship certificates
+- `/education` — BCA (highest completed qualification), MCA Candidate details, and internship certificates
 - `/skills` — 8-category skills dashboard with honest tier labels (no fake percentages)
 - `/resume` — Interactive Resume view + downloadable PDF Resume
 - `/contact` — Working contact form (Web3Forms / Vercel `/api/contact`), direct clickable phone & WhatsApp links, copyable email, social links
