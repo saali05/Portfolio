@@ -2,9 +2,9 @@ export const PROFILE = {
   name: 'MUHAMMAD SALIM M K',
   displayName: 'Muhammad Salim M K',
   shortBrand: 'SALIM.MK',
-  primaryTitle: 'Junior Python Backend Developer',
+  primaryTitle: 'Python Backend Developer',
   targetRoles: [
-    'Junior Python Backend Developer',
+    'Python Backend Developer',
     'Python Developer',
     'Django Developer',
     'Backend Software Developer',
@@ -18,7 +18,7 @@ export const PROFILE = {
   aboutStory: [
     'I specialize in building backend solutions using Python, Django, FastAPI, REST APIs and SQL databases. My development experience includes designing API endpoints, implementing authentication and authorization, managing database operations, and developing scalable application workflows.',
     "I've worked on projects including an AI-powered Hospital Management Platform, WAC AI Assistant with Hybrid RAG, and MedAI – an AI-powered Medical Transcription and Clinical Documentation System. These projects have helped me explore backend architecture, database management, API development and the integration of AI technologies into practical applications.",
-    "I'm passionate about solving real-world problems through software development, continuously improving my technical skills, and building reliable applications. I'm currently looking for opportunities where I can contribute as a Junior Python Backend Developer, gain practical industry experience, and grow as a software engineer.",
+    "I'm passionate about solving real-world problems through software development, continuously improving my technical skills, and building reliable applications. I'm currently looking for opportunities where I can contribute as a Python Backend Developer, gain practical industry experience, and grow as a software engineer.",
   ],
   careerGoals: [
     'Join an engineering team as a Python Backend Developer, Django Developer, or Backend Software Developer.',
@@ -73,5 +73,5 @@ export const PROFILE = {
     { name: 'English', level: 'Professional Working' },
     { name: 'Hindi', level: 'Limited Working' },
   ],
-  availabilityNote: 'Open to junior Python backend / software roles',
+  availabilityNote: 'Seeking Python Backend & Software Developer roles',
 };

@@ -329,12 +329,12 @@ export function HomePage() {
               <div className="lg:col-span-8">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-wider text-cyan-200">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Open to Junior Backend Roles
+                  Backend &amp; Software Development
                 </span>
                 <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                   Looking for a{' '}
                   <span className="bg-gradient-to-r from-[#22e5f5] to-[#f43f94] bg-clip-text text-transparent">
-                    Junior Python Backend Developer
+                    Python Backend Developer
                   </span>
                   ?
                 </h2>
