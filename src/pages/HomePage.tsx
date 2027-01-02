@@ -46,9 +46,9 @@ export function HomePage() {
             alt="Stylized white, cyan, and magenta hooded character artwork setting the portfolio theme"
             className="h-full w-full object-cover object-[72%_20%] opacity-90 transition-opacity duration-500 dark:opacity-45 sm:object-[68%_18%]"
           />
-          {/* Light mode silk-pearl editorial gradient mask */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f5f6fa] via-[#f5f6fa]/92 to-[#f5f6fa]/18 dark:from-[#080b14] dark:via-[#080b14]/88 dark:to-[#080b14]/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#f5f6fa] via-transparent to-[#f5f6fa]/45 dark:from-[#080b14] dark:via-transparent dark:to-[#080b14]/55" />
+          {/* Seamless frosted gradient masks for Light / Dark */}
+          <div className="hero-mask-side absolute inset-0" />
+          <div className="hero-mask-bottom absolute inset-0" />
           {/* Ambient theme glow orbs */}
           <div
             className="absolute -left-24 top-20 h-96 w-96 rounded-full blur-[110px]"
@@ -167,7 +167,7 @@ export function HomePage() {
       </section>
 
       {/* TECHNOLOGY HIGHLIGHTS STRIP */}
-      <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 py-8">
+      <section className="band-surface border-y border-[var(--border-subtle)] py-8">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="shrink-0">
@@ -255,7 +255,7 @@ export function HomePage() {
       </section>
 
       {/* BRIEF EXPERIENCE SECTION */}
-      <section className="relative border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 py-20 lg:py-24">
+      <section className="band-surface relative border-y border-[var(--border-subtle)] py-20 lg:py-24">
         <div className="pointer-events-none absolute inset-0 subtle-grid opacity-50" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <Reveal>

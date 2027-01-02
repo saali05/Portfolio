@@ -22,6 +22,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    root.classList.remove('glass');
     if (theme === 'dark') {
       root.classList.add('dark');
     } else {
@@ -29,7 +30,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#080B14' : '#F5F6FA');
+      meta.setAttribute('content', theme === 'dark' ? '#070A12' : '#F3F6FB');
     }
     try {
       localStorage.setItem('ms-theme', theme);

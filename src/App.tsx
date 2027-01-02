@@ -59,7 +59,7 @@ export function App() {
     <ThemeProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+        <div className="app-shell flex min-h-screen flex-col text-[var(--ink-primary)]">
           <Navbar />
           <div className="flex-1">
             <AnimatedRoutes />

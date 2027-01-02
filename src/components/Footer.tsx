@@ -15,7 +15,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70">
+    <footer className="band-surface mt-24 border-t border-[var(--border-subtle)]">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

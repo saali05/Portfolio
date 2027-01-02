@@ -2,41 +2,42 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #f5f6fa;
-  --bg-surface: #ffffff;
-  --bg-elevated: #eceff6;
+  --bg-canvas: #f3f6fb;
+  --bg-surface: rgba(255, 255, 255, 0.62);
+  --bg-elevated: rgba(255, 255, 255, 0.78);
   --ink-primary: #0b1020;
-  --ink-secondary: #4a556e;
-  --ink-muted: #6c7791;
-  --border-subtle: rgba(11, 16, 32, 0.08);
-  --border-strong: rgba(11, 16, 32, 0.14);
+  --ink-secondary: #3e4963;
+  --ink-muted: #5d6a85;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
   --accent-cyan: #00b8d4;
   --accent-cyan-text: #0e7490;
   --accent-magenta: #db1f7c;
   --accent-magenta-text: #be185d;
-  --accent-cyan-soft: rgba(0, 184, 212, 0.1);
-  --accent-magenta-soft: rgba(219, 31, 124, 0.09);
-  --hero-glow-cyan: rgba(0, 212, 232, 0.22);
-  --hero-glow-magenta: rgba(236, 46, 142, 0.16);
+  --accent-cyan-soft: rgba(0, 184, 212, 0.12);
+  --accent-magenta-soft: rgba(219, 31, 124, 0.11);
+  --hero-glow-cyan: rgba(0, 212, 232, 0.24);
+  --hero-glow-magenta: rgba(236, 46, 142, 0.18);
 }
 
 .dark {
-  --bg-canvas: #080b14;
-  --bg-surface: #0f1423;
-  --bg-elevated: #161c30;
+  --bg-canvas: #070a12;
+  --bg-surface: rgba(255, 255, 255, 0.065);
+  --bg-elevated: rgba(255, 255, 255, 0.11);
   --ink-primary: #f4f6fc;
-  --ink-secondary: #a1acc5;
-  --ink-muted: #707d9b;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-secondary: #b6c2da;
+  --ink-muted: #8291b0;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
   --accent-cyan: #22e5f5;
-  --accent-cyan-text: #22e5f5;
+  --accent-cyan-text: #38ecff;
   --accent-magenta: #f43f94;
-  --accent-magenta-text: #fb6aad;
-  --accent-cyan-soft: rgba(34, 229, 245, 0.12);
-  --accent-magenta-soft: rgba(244, 63, 148, 0.13);
-  --hero-glow-cyan: rgba(34, 229, 245, 0.2);
-  --hero-glow-magenta: rgba(244, 63, 148, 0.18);
+  --accent-magenta-text: #ff78be;
+  --accent-cyan-soft: rgba(34, 229, 245, 0.14);
+  --accent-magenta-soft: rgba(244, 63, 148, 0.15);
+  --hero-glow-cyan: rgba(34, 229, 245, 0.22);
+  --hero-glow-magenta: rgba(244, 63, 148, 0.2);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -55,14 +56,34 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* iOS-inspired soft luminous wallpaper backdrop so Liquid Glass refracts cleanly */
   body {
-    background-color: var(--bg-canvas);
+    background:
+      radial-gradient(ellipse 70% 55% at 10% 10%, rgba(124, 238, 251, 0.32), transparent 62%),
+      radial-gradient(ellipse 65% 55% at 92% 16%, rgba(255, 198, 228, 0.34), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 62%, rgba(212, 210, 255, 0.36), transparent 65%),
+      radial-gradient(ellipse 70% 55% at 80% 96%, rgba(124, 238, 251, 0.24), transparent 60%),
+      linear-gradient(160deg, #f7f9fd 0%, #eef2f9 52%, #f4f1fa 100%);
+    background-attachment: fixed;
     color: var(--ink-primary);
     overflow-x: clip;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
 
-  h1, h2, h3, h4 {
+  html.dark body {
+    background:
+      radial-gradient(ellipse 68% 54% at 12% 12%, rgba(34, 229, 245, 0.16), transparent 62%),
+      radial-gradient(ellipse 64% 52% at 88% 18%, rgba(244, 63, 148, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 48% 68%, rgba(99, 102, 241, 0.17), transparent 65%),
+      radial-gradient(ellipse 68% 50% at 82% 95%, rgba(34, 229, 245, 0.1), transparent 60%),
+      linear-gradient(160deg, #060912 0%, #0b1020 50%, #130c1f 100%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
   }
@@ -73,33 +94,285 @@
   }
 }
 
+/* Keep outer shell transparent so the ambient light pools refract through every glass surface */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  background-color: transparent !important;
+}
+
+/* ---------------------------------------------------------
+   iOS LIQUID GLASS — CARDS (Light milky / Dark smoked)
+   --------------------------------------------------------- */
 .surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 18px 42px -22px rgba(15, 23, 42, 0.15),
+    0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.32s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease;
 }
 
 .surface-card-hover:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 22px 50px -24px rgba(11, 16, 32, 0.18), 0 0 0 1px rgba(0, 184, 212, 0.12);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(0, 184, 212, 0.14),
+    0 26px 56px -22px rgba(15, 23, 42, 0.2),
+    0 0 0 1px rgba(0, 184, 212, 0.14);
+}
+
+.dark .surface-card {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.105) 0%,
+    rgba(255, 255, 255, 0.038) 100%
+  );
+  backdrop-filter: blur(28px) saturate(175%);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 56px -24px rgba(0, 0, 0, 0.72);
 }
 
 .dark .surface-card-hover:hover {
-  box-shadow: 0 26px 60px -24px rgba(0, 0, 0, 0.72), 0 0 36px -14px rgba(34, 229, 245, 0.18);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.145) 0%,
+    rgba(255, 255, 255, 0.055) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(34, 229, 245, 0.14),
+    0 28px 66px -22px rgba(0, 0, 0, 0.8),
+    0 0 34px -16px rgba(34, 229, 245, 0.26);
 }
 
+/* ---------------------------------------------------------
+   iOS LIQUID GLASS — FLOATING CAPSULE NAVBAR & CONTROLS
+   --------------------------------------------------------- */
 .glass-nav {
-  background-color: rgba(255, 255, 255, 0.93);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(11, 16, 32, 0.1);
-  box-shadow: 0 12px 36px -18px rgba(11, 16, 32, 0.18);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  backdrop-filter: blur(32px) saturate(210%);
+  -webkit-backdrop-filter: blur(32px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04),
+    0 14px 36px -18px rgba(15, 23, 42, 0.18),
+    0 2px 10px -2px rgba(15, 23, 42, 0.05);
+}
+
+.glass-nav-scrolled {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    0 18px 42px -18px rgba(15, 23, 42, 0.24),
+    0 2px 10px -2px rgba(15, 23, 42, 0.07);
 }
 
 .dark .glass-nav {
-  background-color: rgba(15, 20, 35, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 46px -20px rgba(0, 0, 0, 0.78);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(20, 26, 44, 0.48) 100%
+  );
+  backdrop-filter: blur(34px) saturate(195%);
+  -webkit-backdrop-filter: blur(34px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 44px -18px rgba(0, 0, 0, 0.78);
+}
+
+.dark .glass-nav-scrolled {
+  background: linear-gradient(
+    160deg,
+    rgba(22, 29, 50, 0.82) 0%,
+    rgba(13, 18, 32, 0.78) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Raised iOS glass lens for active nav pill */
+.glass-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 12px -4px rgba(15, 23, 42, 0.16);
+}
+
+.dark .glass-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 14px -4px rgba(0, 0, 0, 0.55);
+}
+
+/* Circular glass buttons (theme toggle, menu) */
+.glass-control {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 12px -6px rgba(15, 23, 42, 0.18);
+}
+
+.glass-control:hover {
+  border-color: rgba(0, 184, 212, 0.55);
+}
+
+.dark .glass-control {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+.dark .glass-control:hover {
+  border-color: rgba(34, 229, 245, 0.55);
+}
+
+/* Frosted horizontal bands & footer */
+.band-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .band-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Hero seamless gradient veils (Light / Dark) */
+.hero-mask-side {
+  background: linear-gradient(
+    to right,
+    rgba(243, 246, 251, 0.96) 0%,
+    rgba(243, 246, 251, 0.82) 52%,
+    rgba(243, 246, 251, 0.12) 100%
+  );
+}
+
+.hero-mask-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(243, 246, 251, 0.92) 0%,
+    transparent 54%,
+    rgba(243, 246, 251, 0.4) 100%
+  );
+}
+
+.dark .hero-mask-side {
+  background: linear-gradient(
+    to right,
+    rgba(7, 10, 18, 0.92) 0%,
+    rgba(7, 10, 18, 0.76) 52%,
+    rgba(7, 10, 18, 0.24) 100%
+  );
+}
+
+.dark .hero-mask-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(7, 10, 18, 0.92) 0%,
+    transparent 54%,
+    rgba(7, 10, 18, 0.5) 100%
+  );
+}
+
+/* Frosted recessed form inputs */
+input,
+textarea {
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background-color: rgba(255, 255, 255, 0.62);
+}
+
+.dark input,
+.dark textarea {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .surface-card,
+  .glass-nav,
+  .band-surface,
+  .glass-lens,
+  .glass-control {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .dark .surface-card,
+  .dark .glass-nav,
+  .dark .band-surface,
+  .dark .glass-lens,
+  .dark .glass-control {
+    background: rgba(15, 20, 35, 0.94);
+  }
 }
 
 .accent-gradient-text {
@@ -119,15 +392,15 @@
 
 .subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(11, 16, 32, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 16, 32, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 16, 32, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 16, 32, 0.032) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .dark .subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 /* Crisp custom scrollbars */
